@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using MvcMovie.Models;
+using System.Text.Encodings.Web;
 
 namespace MvcMovie.Controllers;
 
@@ -11,8 +12,10 @@ public class HomeController : Controller
         return View();
     }
 
-    public IActionResult Privacy()
+    public IActionResult Welcome(string? name, int numTimes = 1)
     {
+        ViewData["Message"] = "Hello " + name;
+        ViewData["NumTimes"] = numTimes;
         return View();
     }
 
